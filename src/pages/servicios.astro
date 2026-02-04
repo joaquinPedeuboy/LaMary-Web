@@ -1,0 +1,37 @@
+---
+    import MainLayout from "@/layouts/MainLayout.astro";
+    import { Picture } from "astro:assets";
+    import { ServiciosSchema } from '@/types';
+import HomeContact from "@/components/contact/HomeContact.astro";
+    const url = `${import.meta.env.API_URL}/pages?slug=servicios`
+    const res = await fetch(url)
+    const json = await res.json()
+    const data = ServiciosSchema.parse(json[0])
+---
+
+<MainLayout
+    title={data.title.rendered}
+    pageTitle={data.title.rendered}
+    subtitle={data.acf.subtitle}
+    bgImage={data.featured_images.full.url}
+>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-center items-center mb-10">
+        <Picture
+            src={data.featured_images.large.url}
+            alt={`Imagen de ${data.title.rendered}`}
+            width={data.featured_images.large.width}
+            height={data.featured_images.large.height}
+            formats={['avif', 'webp']}
+            class="shadow-lg border-10 border-white"
+        />
+        <div class="mt-10 md:mt-0">
+            <div class="text-2xl text-center font-display font-bold text-azul-oscuro mb-4 md:mb-10" set:html={data.acf.service_1}></div>
+            <div class="text-xl space-y-3 font-sans" set:html={data.content.rendered}></div>
+        </div>
+        
+    </div>
+
+    <HomeContact />
+
+</MainLayout>
